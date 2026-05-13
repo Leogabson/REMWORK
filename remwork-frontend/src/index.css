@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@theme {
+  /* Surfaces */
+  --color-surface-900: #0f1117;
+  --color-surface-800: #161b27;
+  --color-surface-700: #1e2535;
+  --color-surface-600: #252d3d;
+
+  /* Borders */
+  --color-border:        #2a3347;
+  --color-border-strong: #3a4560;
+
+  /* Text */
+  --color-ink:       #e2e8f0;
+  --color-ink-muted: #94a3b8;
+  --color-ink-faint: #4a5568;
+
+  /* Accent — these extend/override Tailwind's built-in cyan */
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 20px rgba(34,211,238,0.15);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-surface-900);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar             { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track       { background: var(--color-surface-800); }
+  ::-webkit-scrollbar-thumb       { background: var(--color-border-strong); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-cyan-600); }
+}
+
+@layer components {
+  .card {
+    background-color: var(--color-surface-800);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-cyan-500);
+    color: var(--color-surface-900);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: background-color 150ms;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background-color: var(--color-cyan-400); }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-cyan-400);
+    outline-offset: 2px;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 150ms;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+  }
+  .btn-ghost:hover {
+    color: var(--color-ink);
+    background-color: var(--color-surface-600);
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-surface-700);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    transition: border-color 150ms;
+    outline: none;
+  }
+  .input::placeholder { color: var(--color-ink-faint); }
+  .input:focus {
+    border-color: var(--color-cyan-500);
+    box-shadow: 0 0 0 1px var(--color-cyan-500);
+  }
+
+  .badge-pending {
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: rgb(245 158 11 / 0.15);
+    color: #fbbf24;
+  }
+
+  .badge-done {
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: rgb(16 185 129 / 0.15);
+    color: #34d399;
+  }
+}
