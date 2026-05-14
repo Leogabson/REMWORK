@@ -105,11 +105,14 @@ func UpdateTask(c *gin.Context) {
 		return
 	}
 
-	database.DB.Model(&task).Updates(models.Task{
+	if err := database.DB.Model(&task).Updates(models.Task{
 		Title:       input.Title,
 		Description: input.Description,
 		Completed:   input.Completed,
-	})
+	}).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not update task"})
+		return
+	}
 
 	c.JSON(http.StatusOK, task)
 }

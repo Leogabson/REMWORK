@@ -24,13 +24,21 @@ func Register(r *gin.Engine) {
 		auth.POST("/login", handlers.Login)
 	}
 
+	// Task routes with OPTIONS for CORS preflight (before auth middleware)
 	tasks := api.Group("/tasks")
-	tasks.Use(middleware.RequireAuth)
 	{
-		tasks.GET("", handlers.GetTasks)
-		tasks.POST("", handlers.CreateTask)
-		tasks.GET("/:id", handlers.GetTask)
-		tasks.PUT("/:id", handlers.UpdateTask)
-		tasks.DELETE("/:id", handlers.DeleteTask)
+		tasks.OPTIONS("", optionsHandler)
+		tasks.OPTIONS("/:id", optionsHandler)
+	}
+
+	// Protected task routes
+	protectedTasks := api.Group("/tasks")
+	protectedTasks.Use(middleware.RequireAuth)
+	{
+		protectedTasks.GET("", handlers.GetTasks)
+		protectedTasks.POST("", handlers.CreateTask)
+		protectedTasks.GET("/:id", handlers.GetTask)
+		protectedTasks.PUT("/:id", handlers.UpdateTask)
+		protectedTasks.DELETE("/:id", handlers.DeleteTask)
 	}
 }

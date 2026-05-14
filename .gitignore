@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+.opencode
+AGENTS.md
+
+
 *.exe
 *.exe~
 *.dll
