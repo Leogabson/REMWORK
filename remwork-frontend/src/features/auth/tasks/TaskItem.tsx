@@ -14,7 +14,6 @@ export default function TaskItem({ task }: Props) {
   const [editTitle, setEditTitle] = useState(task.title);
   const [editDesc, setEditDesc] = useState(task.description);
 
-  // ── Toggle completed ──────────────────────────────────
   const toggleMutation = useMutation({
     mutationFn: () =>
       updateTask(task.id, {
@@ -22,10 +21,12 @@ export default function TaskItem({ task }: Props) {
         description: task.description,
         completed: !task.completed,
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+    onError: () => {},
   });
 
-  // ── Save edit ─────────────────────────────────────────
   const editMutation = useMutation({
     mutationFn: () =>
       updateTask(task.id, {
@@ -37,12 +38,15 @@ export default function TaskItem({ task }: Props) {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
       setEditing(false);
     },
+    onError: () => {},
   });
 
-  // ── Delete ────────────────────────────────────────────
   const deleteMutation = useMutation({
     mutationFn: () => deleteTask(task.id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+    onError: () => {},
   });
 
   const isBusy =
@@ -51,15 +55,7 @@ export default function TaskItem({ task }: Props) {
     deleteMutation.isPending;
 
   return (
-    <div
-      className="card p-4 flex gap-3 group transition-all"
-      style={{
-        opacity: deleteMutation.isPending ? 0.4 : 1,
-        borderColor: task.completed
-          ? "var(--color-border)"
-          : "var(--color-border)",
-      }}
-    >
+    <div className="card p-4 flex gap-3 group">
       {/* Checkbox */}
       <button
         onClick={() => toggleMutation.mutate()}
@@ -123,7 +119,7 @@ export default function TaskItem({ task }: Props) {
         )}
       </div>
 
-      {/* Status badge */}
+      {/* Badge */}
       {!editing && (
         <span className={task.completed ? "badge-done" : "badge-pending"}>
           {task.completed ? "Done" : "Pending"}
@@ -153,7 +149,7 @@ export default function TaskItem({ task }: Props) {
                 setEditTitle(task.title);
                 setEditDesc(task.description);
               }}
-              className="p-1.5 rounded-md transition-colors"
+              className="p-1.5 rounded-md"
               style={{ color: "var(--color-ink-muted)" }}
               title="Cancel"
             >
